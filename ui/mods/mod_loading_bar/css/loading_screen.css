@@ -1,0 +1,52 @@
+/* Faction relation bar frame, scaled up evenly, with the orange action point fill stretched into it */
+.loading-screen > .screen-footer .lb-progressbar
+{
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 61.0rem;
+	height: 5.2rem;
+	position: absolute;
+	margin: auto;
+	overflow: hidden;
+
+	background-image: url("coui://gfx/ui/skin/relations_bar_empty.png");
+	background-repeat: no-repeat;
+	background-size: 61.0rem 5.2rem;
+}
+
+/* Only the width changes. The image keeps its full size, so it gets cut off instead of squeezed */
+.loading-screen > .screen-footer .lb-progressbar .lb-progressbar-fill
+{
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 100%;
+	position: absolute;
+	z-index: 1;
+
+	background-image: url("coui://gfx/ui/skin/bar_fill_action.png");
+	background-repeat: no-repeat;
+	background-size: 61.0rem 5.2rem;
+}
+
+.loading-screen > .screen-footer .lb-progressbar .lb-progressbar-label
+{
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	z-index: 2;
+
+	text-align: center;
+	line-height: 5.2rem;
+	text-shadow: 0 0 0.4rem #000, 1px 1px 1px #000, -1px -1px 1px #000, 1px -1px 1px #000, -1px 1px 1px #000;	/* Black outline, so the light text stays readable on the orange fill */
+}
+
+/* Copy of the fill at its previous width, behind the fill. Half transparent, so the progress that was just lost stands out */
+.loading-screen > .screen-footer .lb-progressbar .lb-progressbar-lost
+{
+	opacity: 0.5;
+}
